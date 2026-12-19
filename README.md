@@ -51,7 +51,7 @@ The training script writes `model/plant_disease.keras` and `model/class_names.js
 
 ## Dataset class folder names
 
-The training script learns the folder names from the dataset and stores them in the class mapping. For the initial MVP, include these seven classes (folder spelling must match the source dataset):
+The training script uses an explicit seven-class allow-list and ignores other dataset folders. Include all seven folders below (folder spelling must match the source dataset):
 
 - `Tomato___healthy`
 - `Tomato___Early_blight`
@@ -61,7 +61,7 @@ The training script learns the folder names from the dataset and stores them in 
 - `Potato___Late_blight`
 - `Pepper,_bell___Bacterial_spot`
 
-Only classes present in the training folders are learned. Make sure all seven folders contain images before training.
+Training stops with a clear error if any required folder is missing. Make sure all seven folders contain images before training. The class order is fixed in `train.py` and saved with the model so prediction labels stay aligned.
 
 ## Database
 
