@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AI-assisted plant leaf disease screening in English and Telugu.">
+  <title>LeafCare AI — Plant Disease Detection</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark">✿</span> LeafCare <span>AI</span></a>
+    <nav><button id="languageToggle" class="language-toggle" type="button">తెలుగు</button></nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow" data-en="SMART CROP HEALTH ASSISTANT" data-te="స్మార్ట్ పంట ఆరోగ్య సహాయకుడు">SMART CROP HEALTH ASSISTANT</div>
+      <h1 data-en="A healthier harvest starts with a leaf." data-te="ఆకును పరిశీలించండి — పంటను ఆరోగ్యంగా ఉంచండి.">A healthier harvest starts with a leaf.</h1>
+      <p data-en="Upload a clear leaf photo to screen for supported plant diseases." data-te="మొక్క ఆకుకు సంబంధించిన వ్యాధి సూచనలను తెలుసుకోవడానికి స్పష్టమైన ఫోటోను అప్‌లోడ్ చేయండి.">Upload a clear leaf photo to screen for supported plant diseases.</p>
+    </section>
+
+    <section class="workspace">
+      <div class="upload-card">
+        <div class="section-heading">
+          <div><span class="step">01</span><h2 data-en="Upload leaf image" data-te="ఆకు ఫోటో అప్‌లోడ్ చేయండి">Upload leaf image</h2></div>
+          <span class="format-note">JPG · PNG · WEBP</span>
+        </div>
+        <label class="drop-zone" id="dropZone" for="leafInput">
+          <input id="leafInput" type="file" accept="image/png,image/jpeg,image/webp">
+          <span class="upload-icon">↑</span>
+          <strong data-en="Choose a leaf photo" data-te="ఆకు ఫోటోను ఎంచుకోండి">Choose a leaf photo</strong>
+          <span data-en="or drag and drop it here · up to 8 MB" data-te="లేదా ఇక్కడికి లాగండి · గరిష్ఠంగా 8 MB">or drag and drop it here · up to 8 MB</span>
+          <img id="preview" alt="Selected leaf preview" hidden>
+        </label>
+        <p class="photo-tip" data-en="Tip: Use one leaf, good daylight, and a plain background." data-te="సూచన: ఒక ఆకును, మంచి వెలుతురులో, సాధారణ నేపథ్యంతో ఫోటో తీయండి.">Tip: Use one leaf, good daylight, and a plain background.</p>
+        <button id="analyzeButton" class="primary-button" type="button" disabled>
+          <span data-en="Analyze leaf" data-te="ఆకును విశ్లేషించండి">Analyze leaf</span><span>→</span>
+        </button>
+        <p id="statusMessage" class="status-message" role="status"></p>
+      </div>
+
+      <aside class="info-card">
+        <span class="info-icon">⌁</span>
+        <h2 data-en="What can it detect?" data-te="ఏ వ్యాధులను గుర్తించగలదు?">What can it detect?</h2>
+        <ul>
+          <li><span>🍅</span><div><strong data-en="Tomato" data-te="టమాటా">Tomato</strong><small>Healthy · Early blight · Late blight</small></div></li>
+          <li><span>🥔</span><div><strong data-en="Potato" data-te="బంగాళాదుంప">Potato</strong><small>Healthy · Early blight · Late blight</small></div></li>
+          <li><span>🫑</span><div><strong data-en="Bell pepper" data-te="క్యాప్సికం">Bell pepper</strong><small>Bacterial spot · Healthy*</small></div></li>
+        </ul>
+        <p class="small-note" data-en="*The model only recognizes classes included in its training data." data-te="*మోడల్ శిక్షణలో ఉన్న తరగతులను మాత్రమే గుర్తించగలదు.">*The model only recognizes classes included in its training data.</p>
+      </aside>
+    </section>
+
+    <section id="resultCard" class="result-card" hidden aria-live="polite">
+      <div class="result-top"><div><span class="step">02</span><h2 data-en="Screening result" data-te="విశ్లేషణ ఫలితం">Screening result</h2></div><span id="resultBadge" class="result-badge"></span></div>
+      <div class="result-main"><div><p class="result-label" data-en="Predicted condition" data-te="గుర్తించిన పరిస్థితి">Predicted condition</p><h3 id="resultTitle"></h3><p id="resultDescription"></p></div><div class="confidence"><strong id="confidenceValue">—</strong><span data-en="model confidence" data-te="మోడల్ విశ్వాస స్థాయి">model confidence</span></div></div>
+      <div class="advice-block"><h4 data-en="Suggested next steps" data-te="తదుపరి సూచనలు">Suggested next steps</h4><ul id="adviceList"></ul></div>
+      <p id="resultWarning" class="warning"></p>
+      <p class="disclaimer" data-en="Educational screening only. Confidence is not a guarantee of correctness. Confirm important decisions with an agricultural expert." data-te="ఇది విద్యాపరమైన ప్రాథమిక పరిశీలన మాత్రమే. ఫలితాన్ని వ్యవసాయ నిపుణుడితో నిర్ధారించుకోండి.">Educational screening only. Confidence is not a guarantee of correctness. Confirm important decisions with an agricultural expert.</p>
+    </section>
+
+    <footer><span>LeafCare AI</span><span data-en="Built for informed, responsible crop care." data-te="సమాచారంతో కూడిన బాధ్యతాయుత పంట సంరక్షణ కోసం.">Built for informed, responsible crop care.</span></footer>
+  </main>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
