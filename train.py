@@ -1,11 +1,4 @@
-"""Train a baseline CNN on a class-folder image dataset.
-
-Expected structure:
-data/PlantVillage/
-  Tomato___healthy/
-  Tomato___Early_blight/
-  ...
-"""
+"""Train a baseline CNN on the seven supported PlantVillage classes."""
 from __future__ import annotations
 
 import argparse
@@ -19,6 +12,17 @@ IMAGE_SIZE = (224, 224)
 BATCH_SIZE = 32
 SEED = 42
 
+# Explicit allow-list prevents accidentally training on every PlantVillage class.
+CLASS_NAMES = [
+    "Pepper,_bell___Bacterial_spot",
+    "Potato___Early_blight",
+    "Potato___Late_blight",
+    "Potato___healthy",
+    "Tomato___Early_blight",
+    "Tomato___Late_blight",
+    "Tomato___healthy",
+]
+
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Train the plant disease CNN.")
@@ -31,29 +35,31 @@ def main() -> None:
     if not data_dir.is_dir():
         raise SystemExit(f"Dataset directory not found: {data_dir}")
 
-    train_ds = tf.keras.utils.image_dataset_from_directory(
-        data_dir,
+    missing = [name for name in CLASS_NAMES if not (data_dir / name).is_dir()]
+    if missing:
+        raise SystemExit(
+            "Missing required class folders:\n- " + "\n- ".join(missing)
+            + "\nCheck the folder names in README.md."
+        )
+
+    common = dict(
+        directory=data_dir,
+        class_names=CLASS_NAMES,
         validation_split=0.2,
-        subset="training",
         seed=SEED,
         image_size=IMAGE_SIZE,
         batch_size=args.batch_size,
         label_mode="int",
     )
+    train_ds = tf.keras.utils.image_dataset_from_directory(
+        subset="training", **common
+    )
     val_ds = tf.keras.utils.image_dataset_from_directory(
-        data_dir,
-        validation_split=0.2,
-        subset="validation",
-        seed=SEED,
-        image_size=IMAGE_SIZE,
-        batch_size=args.batch_size,
-        label_mode="int",
+        subset="validation", **common
     )
 
     class_names = train_ds.class_names
-    if len(class_names) < 2:
-        raise SystemExit("At least two class folders with images are required.")
-    print("Classes:", class_names)
+    print("Training classes:", class_names)
 
     autotune = tf.data.AUTOTUNE
     train_ds = train_ds.cache().shuffle(1000, seed=SEED).prefetch(autotune)
