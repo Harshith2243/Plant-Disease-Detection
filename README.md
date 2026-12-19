@@ -25,6 +25,7 @@ A bilingual (English/Telugu) web application that analyzes a leaf photograph and
 ```
 app.py                 Flask API and web server
 train.py               CNN training/evaluation script
+scripts/check_dataset.py Dataset folder validation utility
 requirements.txt
 .env.example
 database/schema.sql
@@ -42,10 +43,11 @@ Use Python 3.12 (recommended for the TensorFlow dependency in this project).
 2. Install dependencies: `pip install -r requirements.txt`
 3. Copy `.env.example` to `.env` and configure MySQL if history is needed.
 4. Create the database using `database/schema.sql`.
-5. Put the PlantVillage dataset into `data/PlantVillage/`, with one subfolder per class. Keep dataset files out of Git.
-6. Train: `python train.py --data-dir data/PlantVillage --epochs 15`
-7. Start the web app: `python app.py`
-8. Open `http://127.0.0.1:5000`.
+5. Download the PlantVillage dataset and put the seven supported class folders into `data/PlantVillage/`. Keep dataset files out of Git.
+6. Verify the dataset structure and image counts: `python scripts/check_dataset.py --data-dir data/PlantVillage`.
+7. Train only after the check passes: `python train.py --data-dir data/PlantVillage --epochs 15`.
+8. Start the web app: `python app.py`.
+9. Open `http://127.0.0.1:5000`.
 
 The training script writes `model/plant_disease.keras` and `model/class_names.json`. The model file is intentionally not committed: it is a generated binary artifact and must be trained from the dataset.
 
@@ -80,6 +82,8 @@ MySQL stores prediction history only when `MYSQL_HOST`, `MYSQL_USER`, `MYSQL_PAS
 - [x] Flask upload/prediction API and bilingual starter UI
 - [x] CNN training pipeline and evaluation output
 - [x] Optional MySQL prediction history
+- [x] Dataset folder validation utility
+- [ ] Prepare the seven-class dataset locally
 - [ ] Train and validate model weights with the selected dataset
 - [ ] External evaluation using PlantDoc / field images
 - [ ] Add more crops and diseases after collecting balanced data
