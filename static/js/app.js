@@ -66,7 +66,14 @@ function renderResult(data) {
   document.getElementById("resultWarning").textContent = data.uncertain
     ? (language === "en" ? "Confidence is below the configured threshold. Please upload a clearer image or ask an expert." : "మోడల్ విశ్వాస స్థాయి తక్కువగా ఉంది. స్పష్టమైన చిత్రాన్ని అప్‌లోడ్ చేయండి లేదా నిపుణుడిని సంప్రదించండి.")
     : "";
-}
+
+
+  if (data.uncertain) {
+    document.getElementById("resultTitle").textContent = language === "en" ? "Not sure" : "ఖచ్చితంగా చెప్పలేము";
+    document.getElementById("resultDescription").textContent = "";
+    document.getElementById("confidenceValue").textContent = "—";
+    document.getElementById("adviceList").replaceChildren();
+  }  }
 
 analyzeButton.addEventListener("click", async () => {
   if (!selectedFile) return;
