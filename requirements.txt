@@ -5,3 +5,5 @@ opencv-python-headless==4.10.0.84
 Pillow==11.0.0
 mysql-connector-python==9.1.0
 python-dotenv==1.0.1
+scikit-learn==1.5.2
+keras==3.3.3

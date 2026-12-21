@@ -13,8 +13,8 @@ from werkzeug.utils import secure_filename
 
 load_dotenv()
 BASE_DIR = Path(__file__).resolve().parent
-MODEL_PATH = BASE_DIR / os.getenv("MODEL_PATH", "model/plant_disease.keras")
-CLASS_NAMES_PATH = BASE_DIR / os.getenv("CLASS_NAMES_PATH", "model/class_names.json")
+MODEL_PATH = BASE_DIR / os.getenv("MODEL_PATH", "models/plant_disease_model.keras")
+CLASS_NAMES_PATH = BASE_DIR / os.getenv("CLASS_NAMES_PATH", "models/class_names.json")
 ALLOWED_EXTENSIONS = {"png", "jpg", "jpeg", "webp"}
 IMAGE_SIZE = (224, 224)
 CONFIDENCE_THRESHOLD = float(os.getenv("CONFIDENCE_THRESHOLD", "0.60"))

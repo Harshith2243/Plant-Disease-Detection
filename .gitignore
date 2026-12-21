@@ -8,9 +8,10 @@ venv/
 
 # Dataset and generated model artifacts
 data/
-model/*.keras
-model/*.h5
-model/class_names.json
+dataset/
+models/*.keras
+models/*.h5
+models/class_names.json
 runs/
 *.log
 
