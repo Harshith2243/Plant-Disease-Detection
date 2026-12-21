@@ -57,6 +57,27 @@ MySQL stores prediction history only when `MYSQL_HOST`, `MYSQL_USER`, `MYSQL_PAS
 - [ ] Add more crops and diseases after collecting balanced data
 - [ ] Add authentication and user-specific history
 
+## Dataset
+
+The `data/` and `dataset/` folders are not on GitHub because they contain thousands of images.
+
+1. Download the [PlantVillage dataset](https://github.com/spMohanty/PlantVillage-Dataset).
+2. Open `raw/color` and copy the 8 class folders listed under "Run it" into `data/PlantVillage/`.
+3. `python training/preprocess.py` creates `dataset/train`, `dataset/validation` and `dataset/test` (70/15/15).
+
+The trained model is not included either. Run `python training/train.py` to create it.
+
+## Results
+
+| Metric (test set, 1,371 images) | Score |
+| --- | --- |
+| Accuracy | 95.48% |
+| Precision (weighted) | 95.45% |
+| Recall (weighted) | 95.48% |
+| F1-score (weighted) | 95.43% |
+
+The weakest class is Tomato Early blight (82.67% recall). These images were taken in controlled conditions, so accuracy on field photos is likely to be lower.
+
 ## License and dataset
 
 Check the license and usage terms of each dataset before redistribution. This repository does not bundle PlantVillage or PlantDoc images.
